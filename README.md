@@ -44,6 +44,15 @@ Code cells longer than 18 lines start as a preview with "Show all lines".
 
 Charts: Altair charts become interactive and pick up the site's paper theme automatically (colors hard-coded for the old dark theme are mapped to the new palette). For matplotlib, use `plt.style.use("portfolio.mplstyle")` (in `notebooks/`). Math in markdown (`$r$`, `$$…$$`) is rendered with KaTeX.
 
+## Motion
+
+Pages draw themselves in: the opening plays once on load, and everything below arrives as it
+scrolls into view (cards lift off the paper, section rules draw across, charts wipe in, numbers
+count up). It lives in the "motion" section at the end of `assets/site.css` and in `assets/site.js`.
+It is off for anyone whose system asks for reduced motion, and if `site.js` fails to load the page
+simply shows everything. A new kind of block to animate goes in both lists: `REVEAL` in `site.js`
+and the "waiting to scroll into view" rule in `site.css`.
+
 ## Previewing locally
 
 ```sh

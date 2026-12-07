@@ -64,6 +64,87 @@
     heads.forEach((h) => spy.observe(h));
   }
 
+  // ---- motion: draw the page in as it scrolls into view (styles: "motion" in site.css) ----
+  // The head script sets html.anim unless reduced motion is on; anim-on tells it this ran.
+  if (root.classList.contains("anim")) {
+    if (!("IntersectionObserver" in window)) root.classList.remove("anim");
+    else {
+      root.classList.add("anim-on");
+      // Keep in step with the "waiting to scroll into view" list in site.css.
+      const REVEAL = ".poster-kicker, .edu-card, .board .kicker, .entry, .prose > *, .cell > *, .raised, .dash-panel, .foot .wrap";
+      const t0 = performance.now();
+      const OPENER_DONE = 1400;  // ms: the home opener's sequence, which the education cards follow on
+
+      // Numbers count up to their value, keeping any sign, unit and decimals ("+21.7%", "$1,204").
+      const countUp = (el, delay = 0) => {
+        const text = el.textContent.trim();
+        const m = text.match(/^([^\d]*?)(\d[\d,]*(?:\.\d+)?)(.*)$/s);
+        if (!m || el.dataset.counted) return;
+        el.dataset.counted = "1";
+        const [, pre, num, post] = m;
+        const end = parseFloat(num.replace(/,/g, ""));
+        const dec = (num.split(".")[1] || "").length;
+        const fmt = (v) => pre + (num.includes(",")
+          ? v.toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec })
+          : v.toFixed(dec)) + post;
+        const dur = 1300;
+        el.textContent = fmt(0);
+        setTimeout(() => {
+          const start = performance.now();
+          const tick = (now) => {
+            const k = Math.min(1, (now - start) / dur);
+            el.textContent = k < 1 ? fmt(end * (1 - Math.pow(1 - k, 4))) : text;
+            if (k < 1) requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+        }, delay);
+      };
+      const COUNT = ".result-value, .stat-value";
+      const mark = document.querySelector(".proj-mark");
+      if (mark) countUp(mark, 1000);
+
+      // Items that come in one after another inside a revealed block.
+      const stagger = (el) => {
+        const kids = el.matches(".prose > ul, .prose > ol") ? el.children
+          : el.matches(".prose > table") ? el.querySelectorAll("tbody tr")
+          : el.matches(".dash-panel") ? el.querySelectorAll(".kpi, .dash-card") : [];
+        [...kids].forEach((k, i) => k.style.setProperty("--i", Math.min(i, 12)));
+      };
+
+      const show = (el, delay) => {
+        stagger(el);
+        el.style.setProperty("--sd", `${delay}ms`);
+        el.classList.add("in");
+        el.querySelectorAll(COUNT).forEach((n) => countUp(n, delay + 250));
+        if (el.matches(COUNT)) countUp(el, delay + 250);
+      };
+
+      const io = new IntersectionObserver((entries) => {
+        // Whatever arrives together comes in top to bottom, a beat apart.
+        const arriving = entries.filter((e) => e.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top || a.boundingClientRect.left - b.boundingClientRect.left);
+        const elapsed = performance.now() - t0;
+        arriving.forEach((e, i) => {
+          const base = e.target.closest(".poster") ? Math.max(0, OPENER_DONE - elapsed) : 0;
+          show(e.target, base + Math.min(i, 6) * 90);
+          io.unobserve(e.target);
+        });
+      }, { rootMargin: "0px 0px -4% 0px", threshold: 0 });
+
+      document.querySelectorAll(REVEAL).forEach((el) => {
+        // Already scrolled past (a reload partway down): show it as it is, without playing.
+        if (el.getBoundingClientRect().bottom < 0) el.classList.add("in", "m-skip");
+        else io.observe(el);
+      });
+      // A link to a section (#heading) jumps there: show what's above the landing point at once.
+      addEventListener("hashchange", () => {
+        document.querySelectorAll(REVEAL).forEach((el) => {
+          if (!el.classList.contains("in") && el.getBoundingClientRect().bottom < 0) { el.classList.add("in", "m-skip"); io.unobserve(el); }
+        });
+      });
+    }
+  }
+
   // ---- math (only loaded on pages that have it) ----
   addEventListener("load", () => {
     if (window.renderMathInElement) {

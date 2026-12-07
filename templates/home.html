@@ -11,6 +11,13 @@
 <link rel="preload" href="assets/fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
 <script>
+  // Motion: the page draws itself in on load and as you scroll (assets/site.js, "motion" in site.css).
+  // Content waits hidden only while this class is on; it comes off by itself if site.js never runs.
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const r = document.documentElement;
+    r.classList.add("anim");
+    setTimeout(() => { if (!r.classList.contains("anim-on")) r.classList.remove("anim"); }, 2500);
+  }
   // Back/forward: let the browser's own gesture animate; skip the page fade.
   addEventListener("pagereveal", (e) => {
     if (!e.viewTransition) return;

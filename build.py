@@ -328,7 +328,7 @@ def build_project(project, site, drafts):
     page = render(
         "project.html",
         title=esc(project["title"]),
-        title_lines="".join(f"<span>{esc(l)}</span>" for l in (project.get("title_lines") or split_lines(project["title"], 3))),
+        title_lines="".join(f"<span><span class=\"ln\">{esc(l)}</span></span>" for l in (project.get("title_lines") or split_lines(project["title"], 3))),
         site_name=esc(site["name"]),
         summary=esc(project.get("summary", "")),
         slug=slug,
@@ -456,7 +456,7 @@ def build_home(site, projects):
     edu = (f'<section class="poster-edu" aria-labelledby="edu-h">'
            f'<h2 id="edu-h" class="poster-kicker">Education</h2><ul class="edu">{edu}</ul></section>') if edu else ""
     # The name is set one word per line, poster style.
-    name_lines = "".join(f"<span>{esc(w)}</span>" for w in site["name"].split())
+    name_lines = "".join(f"<span><span class=\"ln\">{esc(w)}</span></span>" for w in site["name"].split())
     page = render("home.html", credits=credits_html(site), name=esc(site["name"]), name_lines=name_lines,
                   role=esc(site.get("role", "")), bio=bio, education=edu, links=links,
                   cards="".join(cards), count=len(projects))
