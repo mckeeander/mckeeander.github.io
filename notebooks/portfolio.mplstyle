@@ -1,9 +1,9 @@
 # Paper matplotlib style that matches the site (Basel: ink and one spot green). In a notebook:
 #   import matplotlib.pyplot as plt
 #   plt.style.use("portfolio.mplstyle")
-figure.facecolor: fbf1dc
-axes.facecolor: fbf1dc
-savefig.facecolor: fbf1dc
+figure.facecolor: fcf4e4
+axes.facecolor: fcf4e4
+savefig.facecolor: fcf4e4
 savefig.transparent: False
 figure.dpi: 110
 savefig.dpi: 200
@@ -32,7 +32,7 @@ axes.grid.axis: y
 axes.axisbelow: True
 axes.prop_cycle: cycler('color', ['00934f', '0c0c0c', '1d5bff', 'eda100', 'e87ba4', '6250d6', 'e34948'])
 
-grid.color: ecdfc4
+grid.color: ede4d1
 grid.linewidth: 0.8
 xtick.color: 0c0c0c
 ytick.color: 0c0c0c

@@ -9,7 +9,7 @@
   const SEQUENTIAL = ["#dcf1e5", "#bfe6d1", "#9fd9bb", "#7ccda4", "#58bf8b", "#2fae70", "#00934f", "#007f44", "#006b3a", "#00572f", "#004425"];
   const DIVERGING = ["#1d5bff", "#8ea6ec", "#c9c6bd", "#7ccda4", GREEN];
 
-  const INK_2 = "#33322e", MUTED = "#66645e", GRID = "#ecdfc4", DOMAIN = INK, PANEL = "#fbf1dc";
+  const INK_2 = "#33322e", MUTED = "#66645e", GRID = "#ede4d1", DOMAIN = INK, PANEL = "#fcf4e4";
   const SANS = "Archivo, ui-sans-serif, system-ui, sans-serif";
   const MONO = "JetBrains Mono, ui-monospace, monospace";
 

@@ -18,13 +18,13 @@
    One family (Archivo) does the type; its width axis gives wide and narrow. Mono for labels. */
 :root {
   color-scheme: light;
-  --paper: #fbf1dc;      /* cream */
-  --paper-2: #efe2c6;
-  --panel: #fffaef;
+  --paper: #fcf4e4;      /* cream */
+  --paper-2: #f1e7d3;
+  --panel: #fffdf8;
   --ink: #0c0c0c;
   --ink-2: #33322e;
   --muted: #66645e;
-  --hair: #d8c9a9;
+  --hair: #dccfb6;
   --spot: #00934f;      /* the green: shapes, big type, rules (3.4:1 on paper) */
   --spot-ink: #00753e;  /* the same green, darkened for small text and links (5:1 on paper) */
   /* Older names other files still use (the Las Vegas dashboard): mapped onto the new palette. */
@@ -32,9 +32,9 @@
   --on-blue: #ffffff;
 
   /* code (light blocks on paper; colours after GitHub's light theme, all >= 4.5:1 on the block) */
-  --code-bg: #fffaef;
-  --code-bar: #f3e7cf;
-  --code-line: #e0d2b4;
+  --code-bg: #fffdf8;
+  --code-bar: #f5ecdb;
+  --code-line: #e4d9c3;
   --c-keyword: #cf222e;
   --c-string: #0a3069;
   --c-number: #0550ae;
