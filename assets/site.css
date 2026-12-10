@@ -18,13 +18,13 @@
    One family (Archivo) does the type; its width axis gives wide and narrow. Mono for labels. */
 :root {
   color-scheme: light;
-  --paper: #efede6;
-  --paper-2: #e3e0d6;
-  --panel: #fbfaf7;
+  --paper: #fbf1dc;      /* cream */
+  --paper-2: #efe2c6;
+  --panel: #fffaef;
   --ink: #0c0c0c;
   --ink-2: #33322e;
   --muted: #66645e;
-  --hair: #c9c5bb;
+  --hair: #d8c9a9;
   --spot: #00934f;      /* the green: shapes, big type, rules (3.4:1 on paper) */
   --spot-ink: #00753e;  /* the same green, darkened for small text and links (5:1 on paper) */
   /* Older names other files still use (the Las Vegas dashboard): mapped onto the new palette. */
@@ -32,9 +32,9 @@
   --on-blue: #ffffff;
 
   /* code (light blocks on paper; colours after GitHub's light theme, all >= 4.5:1 on the block) */
-  --code-bg: #fbfaf7;
-  --code-bar: #e9e6dd;
-  --code-line: #d3cfc4;
+  --code-bg: #fffaef;
+  --code-bar: #f3e7cf;
+  --code-line: #e0d2b4;
   --c-keyword: #cf222e;
   --c-string: #0a3069;
   --c-number: #0550ae;
@@ -270,6 +270,19 @@ a.edu-card:focus-visible :is(.edu-ab, .edu-line) { color: var(--paper); mix-blen
 .foot p { margin: 0; max-width: 80ch; }
 .foot a.credit { color: var(--ink); text-decoration: underline; text-decoration-color: var(--spot); text-decoration-thickness: 2px; text-underline-offset: 3px; }
 .foot .back { color: var(--ink); }
+/* Refresh: re-fetches this page and its files past the browser's cache, then reloads. */
+.foot-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; }
+.refresh {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; cursor: pointer;
+  border: 2px solid var(--ink); background: transparent; color: var(--ink);
+  font: 500 11px/1 var(--mono); letter-spacing: 0.16em; text-transform: uppercase;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+}
+.refresh span { font-size: 15px; letter-spacing: 0; transition: transform 0.4s var(--ease); }
+.refresh:hover, .refresh:active { background: var(--ink); color: var(--paper); }
+.refresh[aria-busy="true"] span { animation: spin 0.8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .refresh[aria-busy="true"] span { animation: none; } }
 .foot-credits { margin-top: 18px; }
 
 /* ============ project page ============ */

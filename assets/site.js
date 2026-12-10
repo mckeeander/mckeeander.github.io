@@ -145,6 +145,21 @@
     }
   }
 
+  // ---- refresh button (footer) ----
+  // Re-downloads this page and every stylesheet, script and icon it uses, skipping the browser's
+  // cache, then reloads, so a fresh deploy shows without clearing the cache by hand.
+  for (const btn of document.querySelectorAll("[data-refresh]")) {
+    btn.addEventListener("click", async () => {
+      if (btn.getAttribute("aria-busy") === "true") return;
+      btn.setAttribute("aria-busy", "true");
+      const urls = new Set([location.href.split("#")[0]]);
+      document.querySelectorAll('link[rel~="stylesheet"], link[rel~="icon"], link[rel="apple-touch-icon"], link[rel="manifest"], script[src]')
+        .forEach((el) => urls.add(el.href || el.src));
+      await Promise.allSettled([...urls].map((u) => fetch(u, { cache: "reload", credentials: "same-origin" })));
+      location.reload();
+    });
+  }
+
   // ---- math (only loaded on pages that have it) ----
   addEventListener("load", () => {
     if (window.renderMathInElement) {
