@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+<rect width="512" height="512" fill="#efede6"/>
+<defs>
+  <pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse">
+    <circle cx="6.0" cy="6.0" r="2.9" fill="#0c0c0c"/></pattern>
+  <radialGradient id="fade" cx="380" cy="170" r="290" gradientUnits="userSpaceOnUse">
+    <stop offset="0.25" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient>
+  <mask id="m"><rect width="512" height="512" fill="url(#fade)"/></mask>
+</defs>
+<rect width="512" height="512" fill="url(#dots)" mask="url(#m)" opacity="0.75"/>
+<g transform="translate(-18 12)">
+<path transform="rotate(-6 175.4 204.0) translate(47.86 296.00) scale(0.2674 -0.2674)" d="M8 0 341 688H613L946 0H681L640 91H303L263 0ZM378 262H565L517 378Q514 386 509.0 399.5Q504 413 498.0 430.0Q492 447 486.5 464.0Q481 481 476 495H469Q463 478 455.0 456.0Q447 434 439.5 413.0Q432 392 426 378Z"  fill="none" stroke="#0c0c0c" stroke-width="41.1" stroke-linejoin="miter"/>
+<path transform="rotate(5 357.0 299.0) translate(222.77 430.00) scale(0.3808 -0.3808)" d="M40 0V688H292L329 445Q332 425 336.0 396.0Q340 367 344.5 337.5Q349 308 352 285H362Q365 304 369.0 332.0Q373 360 377.0 389.5Q381 419 384 444L419 688H665V0H492V198Q492 252 494.0 297.0Q496 342 498.0 374.5Q500 407 500 421H491Q489 409 486.0 392.5Q483 376 480.5 361.0Q478 346 476 336L422 0H283L229 336Q228 346 225.0 361.0Q222 376 219.5 392.5Q217 409 215 421H206Q208 396 209.5 358.5Q211 321 212.0 279.0Q213 237 213 198V0Z" fill="#0c0c0c"/>
+<rect x="214" y="60" width="118" height="372" fill="#00934f" style="mix-blend-mode:multiply"/>
+</g>
+</svg>
