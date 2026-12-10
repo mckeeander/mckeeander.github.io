@@ -2,7 +2,7 @@
   "aX": 68,
   "aY": 120,
   "aH": 274,
-  "aRot": -6,
+  "aRot": 0,
   "aStroke": 14,
   "mShow": false,
   "mX": 238,
@@ -28,7 +28,7 @@
   "dRot": 30,
   "dOp": 0.75,
   "paper": "#fcf4e4",
-  "ink": "#0c0c0c",
+  "ink": "#000000",
   "spot": "#00934f",
   "fStroke": 34,
   "fDots": false
