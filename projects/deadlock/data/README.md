@@ -45,6 +45,9 @@ no gameplay patch inside) and **pre** = Nov 5–25, 2026.
 | `wpa_by_badge.csv` | WPA by rank tier (`bucket` = badge tier × 10; 0 = no rank data) |
 | `item_stats_by_enemy.csv` | Item stats split by each hero on the enemy team (`bucket` = hero id) |
 | `item_flow_nodes.csv` | API's net-worth-adjusted win rate per item and game phase (0–9, 9–20, 20–30, 30+ min) |
+| `item_stats_by_hero.csv` | Item stats split by the buyer's hero (`bucket` = hero id) |
+| `wpa_by_hero.csv` | WPA per hero × item; rare pairs shrunk toward the item's overall value (`hero_wpa_raw` is unshrunk) |
+| `item_stats_rank_asc.csv`, `hero_stats_rank_asc.csv`, `wpa_rank_asc.csv`, `item_stats_by_minute_asc.csv` | Ascendant and up (average badge ≥ 101); WPA compared within that bracket |
 | `heroes.csv` | Hero id to name |
 
 Only about 18% of matches carry rank data, so the rank files cover a smaller slice.

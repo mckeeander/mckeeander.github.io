@@ -22,7 +22,7 @@ Deadlock's shop has 156 items in four price tiers, and players argue constantly 
 | Source | What it has | Coverage |
 |---|---|---|
 | **Item catalog** | Every shop item's name, tier, price and slot | Current patch |
-| **Item stats** | Wins, losses and buy times for each item, split by purchase minute, net worth, rank and enemy hero | Normal-mode matches, Dec 1–17, 2026 |
+| **Item stats** | Wins, losses and buy times for each item, split by purchase minute, net worth, rank, the buyer's hero and the enemy heroes | Normal-mode matches, Dec 1–17, 2026 |
 | **Win probability added** | Each item compared with other purchases made in the same situation | Same matches |
 | **Patch notes** | Which items changed on Nov 26 | Nov 5–25 vs Dec 1–17 |
 
@@ -329,6 +329,82 @@ That's where WPA's blind spot matters. A counter item gets bought *because* the 
 """)
 
 M(r"""
+## Ascendant and up
+
+The top two ranks, Ascendant and Eternus, are a small slice of the data: about **16,000 matches** (195,000 player-matches) where the average rank was Ascendant 1 or higher. That's enough to compare items, but each WPA estimate is nearly three times as uncertain as for all ranks, and 110 of the 156 items can't be called clearly better or worse here. So this section sticks to the items that are clear. WPA here compares Ascendant buyers only with other Ascendant buyers.
+
+Ascendant players buy roughly the same things as everyone else (popularity correlates at 0.91 with all ranks), and items are worth roughly the same (WPA correlates at 0.72, lower mostly because of the noise). The differences:
+""")
+
+C(r"""
+#| hide
+#| caption: Share of players buying each item, all ranks vs. Ascendant and up, for the items whose popularity changes most. Color shows the item's WPA among Ascendant-and-up players.
+asc = load("item_stats_rank_asc").merge(shop, on="item_id")
+asc["pick_asc"] = asc.matches / load("hero_stats_rank_asc").matches.sum()
+wa = load("wpa_rank_asc")[["item_id", "wpa", "wpa_low", "wpa_high", "grade"]].add_suffix("_asc").rename(columns={"item_id_asc": "item_id"})
+X = d[["item_id", "name", "item_tier", "pick", "wpa", "grade"]].merge(asc[["item_id", "pick_asc"]], on="item_id").merge(wa, on="item_id")
+X["ratio"] = X.pick_asc / X.pick
+mv = pd.concat([X.nsmallest(8, "ratio"), X.nlargest(8, "ratio")])
+mv["verdict"] = mv.grade_asc.map({"clearly_better": "Clearly better", "clearly_worse": "Clearly worse"}).fillna("Not clearly different")
+order = mv.sort_values("ratio").name.tolist()
+lg = mv.melt(["name", "verdict", "wpa_asc"], ["pick", "pick_asc"], "who", "share")
+lg["who"] = lg.who.map({"pick": "All ranks", "pick_asc": "Ascendant+"})
+y = alt.Y("name:N", sort=order, title=None)
+link = alt.Chart(mv).mark_rule(color=LIGHT, strokeWidth=2).encode(y=y, x="pick:Q", x2="pick_asc:Q")
+pts = alt.Chart(lg).mark_point(size=80, filled=True).encode(
+    y=y, x=alt.X("share:Q", title="Share of players who buy it", axis=alt.Axis(format="%")),
+    shape=alt.Shape("who:N", scale=alt.Scale(domain=["All ranks", "Ascendant+"], range=["circle", "diamond"]),
+                    legend=alt.Legend(title=None, orient="top")),
+    color=alt.Color("verdict:N", scale=alt.Scale(domain=["Clearly better", "Not clearly different", "Clearly worse"],
+                                                 range=[GREEN, LIGHT, BLUE]), legend=alt.Legend(title="At Ascendant+", orient="top")),
+    tooltip=["name:N", "who:N", alt.Tooltip("share:Q", format=".1%", title="Bought by"),
+             alt.Tooltip("wpa_asc:Q", format="+.2f", title="WPA, Ascendant+")])
+(link + pts).properties(title="Ascendant players skip the sustain traps and stack counters", height=430)
+""")
+
+M(r"""
+**They skip most of the overall traps.** Transcendent Cooldown drops from 22% of players to 6%, Leech and Mystic Regeneration to about a third of their usual rate, and Radiant Regeneration to a sixth. And when Ascendant players do buy Transcendent Cooldown, Superior Cooldown or Leech, it doesn't cost them: all three come out close to zero at this rank. That fits a simple story: the cooldown items aren't bad, they're bad as a default. Ascendant players seem to buy them only when the hero and the game call for them.
+
+**They buy counters twice as often, and some still don't pay off.** Battle Vest goes from 23% of players to 45%; Dispel Magic, Warp Stone, Slowing Hex and Counterspell all roughly double. Dispel Magic earns its place (+0.6). Counterspell is clearly worse even here (−1.8), and Metal Skin, bought *more* at Ascendant, is still at −2.7. The enemy-team blind spot from earlier applies here too, so I'd treat the counter items' scores as a floor.
+
+The net result surprised me: the share of Ascendant purchases going to items that are clearly worse overall is about **11%**, the same as at every other rank. Top players trade one kind of questionable item for another.
+
+These are the items that are clearly better among Ascendant-and-up players:
+""")
+
+C(r"""
+#| label: Ascendant+ must-buys
+(X[X.grade_asc == "clearly_better"].sort_values("wpa_asc", ascending=False)
+   [["name", "item_tier", "pick_asc", "wpa_asc", "wpa_low_asc", "wpa_high_asc", "wpa"]]
+   .rename(columns={"name": "Item", "item_tier": "Tier", "pick_asc": "Bought by", "wpa_asc": "WPA",
+                    "wpa_low_asc": "Low", "wpa_high_asc": "High", "wpa": "WPA, all ranks"})
+   .style.format({"Bought by": "{:.1%}", "WPA": "{:+.2f}", "Low": "{:+.1f}", "High": "{:+.1f}", "WPA, all ranks": "{:+.2f}"})
+   .hide(axis="index"))
+""")
+
+M(r"""
+"Low" and "High" are the ends of the API's interval. Frenzy and Healing Tempo top the list but are rare at this rank, so their intervals are wide; I'd trust the next group more. **Spellbreaker, Cheat Death, Silencer and Juggernaut** are all clearly better with tighter intervals, and **Greater Expansion, Torment Pulse and Escalating Exposure** are good at every rank.
+
+And the ones that are clearly worse, even at the top:
+""")
+
+C(r"""
+#| label: Ascendant+ traps
+(X[X.grade_asc == "clearly_worse"].sort_values("wpa_asc")
+   [["name", "item_tier", "pick_asc", "wpa_asc", "wpa_low_asc", "wpa_high_asc", "wpa"]]
+   .rename(columns={"name": "Item", "item_tier": "Tier", "pick_asc": "Bought by", "wpa_asc": "WPA",
+                    "wpa_low_asc": "Low", "wpa_high_asc": "High", "wpa": "WPA, all ranks"})
+   .style.format({"Bought by": "{:.1%}", "WPA": "{:+.2f}", "Low": "{:+.1f}", "High": "{:+.1f}", "WPA, all ranks": "{:+.2f}"})
+   .hide(axis="index"))
+""")
+
+M(r"""
+Most of these are bad at every rank. Two are worth calling out: **Cultist Sacrifice**, bought by 12% of Ascendant players and worse here (−2.2) than overall, and **Quicksilver Reload**, bought by 20%, close to neutral overall but clearly negative at this rank.
+
+The hero-by-hero breakdown below uses all ranks. At Ascendant the hero-and-item combinations get too thin to say much: a typical hero has about 4,000 Ascendant player-matches in this window.
+""")
+
+M(r"""
 ## What counters what?
 
 The enemy-hero split lets me ask two separate questions about each item and each enemy hero: do players buy the item more against that hero, and do its buyers do better against that hero than you'd expect?
@@ -388,6 +464,120 @@ I want to be careful with this one. Metal Skin buyers still *lose* most games ag
 Metal Skin's terrible overall WPA is part of the same story. It's bought mostly by players who are losing, and often against the wrong heroes. Against Pocket, Mina and Sinclair, its buyers do worse than expected.
 
 These figures can still be skewed the same way WPA can: players may buy Metal Skin *because* Haze is already winning, which would make it look worse than it is, not better. So I read the Haze result as a lower bound.
+""")
+
+M(r"""
+## Hero by hero
+
+The API can also compute WPA separately for each hero, comparing a hero's buyers of an item with that same hero's buyers of other items in the same situation. When a hero rarely buys an item, the API pulls the estimate toward the item's overall value, so a handful of lucky games can't make a pair look great.
+
+### Build direction comes first
+
+Before individual items, one pattern dominates: for many heroes, a whole *category* of items loses. Here's each hero's average WPA for weapon, spirit and vitality items, weighted by how often each item is bought on that hero:
+""")
+
+C(r"""
+#| hide
+#| caption: Average win probability added of each item type on each hero, weighted by purchases. Heroes are sorted from most spirit-leaning (top) to most gun-leaning (bottom).
+hi = (load("item_stats_by_hero").rename(columns={"bucket": "hero_id"})
+        .merge(load("hero_stats_post")[["hero_id", "matches"]].rename(columns={"matches": "hero_matches"}), on="hero_id")
+        .merge(shop, on="item_id").merge(heroes, on="hero_id"))
+hi["pick"] = hi.matches / hi.hero_matches
+wh = load("wpa_by_hero").rename(columns={"bucket": "hero_id"})[["item_id", "hero_id", "wpa", "wpa_low", "wpa_high", "grade", "purchases"]]
+hi = hi.merge(wh, on=["item_id", "hero_id"]).merge(d[["item_id", "wpa"]].rename(columns={"wpa": "wpa_all"}), on="item_id")
+slot = (hi.groupby(["hero", "item_slot_type"])
+          .apply(lambda g: np.average(g.wpa, weights=g.matches), include_groups=False).rename("wpa").reset_index())
+gap = slot.pivot(index="hero", columns="item_slot_type", values="wpa")
+hero_order = (gap.weapon - gap.spirit).sort_values().index.tolist()
+slot["Type"] = slot.item_slot_type.str.capitalize()
+base_ = alt.Chart(slot).encode(
+    y=alt.Y("hero:N", sort=hero_order, title=None),
+    x=alt.X("Type:N", sort=["Weapon", "Spirit", "Vitality"], title=None, axis=alt.Axis(orient="top", labelAngle=0)))
+cells = base_.mark_rect(stroke="#fcf4e4", strokeWidth=2).encode(
+    color=alt.Color("wpa:Q", title="WPA (pts)", scale=alt.Scale(domain=[-3, -1.5, 0, 1.5, 3], range=[BLUE, "#8ea6ec", "#c9c6bd", "#7ccda4", GREEN], clamp=True, interpolate="rgb"),
+                    legend=alt.Legend(orient="top", gradientLength=220)),
+    tooltip=["hero:N", "Type:N", alt.Tooltip("wpa:Q", format="+.2f", title="Average WPA")])
+nums = base_.mark_text(fontSize=11).encode(text=alt.Text("wpa:Q", format="+.1f"),
+    color=alt.condition("abs(datum.wpa) > 2", alt.value("#ffffff"), alt.value(INK)))
+(cells + nums).properties(title="Some heroes should never build gun, and some should never build spirit", height=alt.Step(18))
+""")
+
+M(r"""
+For spirit and melee heroes the message is blunt. On **Baba**, weapon items average about **−4.3** points; on **Apollo**, **McGinnis**, **Lady Geist**, **Solomon** and **Kelvin**, −2 to −3.5. The reverse holds for the gun heroes at the bottom: spirit items cost **Venator**, **Drifter**, **Calico** and **Silver** players about 0.6 to 1.2 points. Vitality items come out slightly positive on almost everyone.
+
+This also explains why some single-item numbers below look so extreme. WPA compares an item with other items bought by the same hero in the same situation. If Baba players who go spirit win far more than Baba players who go gun, every spirit item looks great and every gun item looks terrible. So for heroes at the top and bottom of this chart, an item's number says as much about **the build it belongs to** as about the item itself. That's still useful advice: on Baba, don't buy the gun items.
+
+### Must-buys and traps for every hero
+
+For each hero, here's the item with the highest WPA among items at least 10% of its players buy, and the one with the lowest. "Must-buy" here means clearly better than comparable purchases; "trap" means clearly worse.
+""")
+
+C(r"""
+#| label: Best and worst common item, by hero
+common = hi[hi.pick >= 0.10]
+best = (common[common.grade == "clearly_better"].sort_values("wpa", ascending=False)
+          .groupby("hero").head(1).set_index("hero")[["name", "pick", "wpa"]])
+worst = (common[common.grade == "clearly_worse"].sort_values("wpa")
+           .groupby("hero").head(1).set_index("hero")[["name", "pick", "wpa"]])
+table = best.join(worst, lsuffix="_b", rsuffix="_w").sort_index()
+table.columns = ["Must-buy", "Bought by", "WPA", "Trap", "Bought by ", "WPA "]
+table.rename_axis(None).style.format({"Bought by": "{:.0%}", "WPA": "{:+.1f}", "Bought by ": "{:.0%}", "WPA ": "{:+.1f}"})
+""")
+
+M(r"""
+A few that stand out:
+
+- **Victor and Torment Pulse.** Two-thirds of Victor players already buy it, and it's worth +3.7 points on him. Kelvin (+3.8), Apollo (+2.9) and Graves (+2.5) get almost as much from it. Torment Pulse is a close-range spirit item, and the heroes who buy it are the ones who fight up close: it's in 85% of Mo & Krill builds and almost none on Haze, Vindicta, Wraith or Grey Talon.
+- **Common traps.** Pocket's Swift Striker is bought by 58% of Pocket players at −3.2. Nurse Harrow's Ricochet (35%, −2.2), The Doorman's Opening Rounds (38%, −1.8) and Viscous's Healing Rite (30%, −2.9) are other popular buys that cost their heroes.
+- **The general traps get specific.** Extra Regen is the worst common item for Abrams, Billy, Kelvin, Mo & Krill and Yamato, and Transcendent Cooldown for Grey Talon, Holliday and Paradox.
+
+To look up any hero, pick one from the menu. The chart shows the six highest and six lowest WPA items among those at least 3% of the hero's players buy:
+""")
+
+C(r"""
+#| hide
+#| caption: Pick a hero to see the items that most raise and most lower its players' chances, among items at least 3% of its players buy. Green and blue are clearly better and clearly worse than comparable purchases on that hero.
+pool = hi[hi.pick >= 0.03].copy()
+pool["rank_top"] = pool.groupby("hero").wpa.rank(ascending=False)
+pool["rank_bot"] = pool.groupby("hero").wpa.rank()
+pick12 = pool[(pool.rank_top <= 6) | (pool.rank_bot <= 6)].copy()
+pick12["Verdict"] = pick12.grade.map(GRADE).fillna("Not clearly different")
+pick12 = pick12[["hero", "name", "pick", "wpa", "wpa_low", "wpa_high", "Verdict", "item_tier"]]
+choose = alt.param(name="hero_pick", value="Victor",
+                   bind=alt.binding_select(options=sorted(pick12.hero.unique()), name="Hero "))
+bars = alt.Chart(pick12).transform_filter(alt.datum.hero == choose).mark_bar(cornerRadiusEnd=4, height=14).encode(
+    y=alt.Y("name:N", sort="-x", title=None, axis=alt.Axis(minExtent=165)),
+    x=alt.X("wpa:Q", title="WPA on this hero (pts)"),
+    color=alt.Color("Verdict:N", scale=alt.Scale(domain=["Clearly better", "Not clearly different", "Clearly worse"],
+                                                 range=[GREEN, LIGHT, BLUE]), legend=alt.Legend(title=None, orient="top")),
+    tooltip=[alt.Tooltip("name:N", title="Item"), alt.Tooltip("item_tier:O", title="Tier"),
+             alt.Tooltip("pick:Q", format=".0%", title="Bought by"), alt.Tooltip("wpa:Q", format="+.2f", title="WPA"),
+             alt.Tooltip("wpa_low:Q", format="+.1f", title="Low"), alt.Tooltip("wpa_high:Q", format="+.1f", title="High")])
+bars.add_params(choose).properties(title="Best and worst items for one hero", height=330)
+""")
+
+M(r"""
+### Items that are bad, or good, on almost everyone
+
+Some items don't depend on the hero at all. Counting only hero-and-item pairs with at least 3,000 purchases:
+""")
+
+C(r"""
+#| label: Consistent across heroes
+cnt = (hi[hi.purchases >= 3000].groupby("name")
+         .agg(Heroes=("hero", "size"), Worse=("grade", lambda g: (g == "clearly_worse").sum()),
+              Better=("grade", lambda g: (g == "clearly_better").sum())))
+worse8 = cnt.sort_values("Worse", ascending=False).head(8)
+better8 = cnt.sort_values("Better", ascending=False).head(8)
+pd.concat([worse8.assign(Pattern="Clearly worse on most heroes"), better8.assign(Pattern="Clearly better on most heroes")]) \
+  .reset_index().rename(columns={"name": "Item", "Worse": "Clearly worse on", "Better": "Clearly better on"}) \
+  [["Pattern", "Item", "Heroes", "Clearly worse on", "Clearly better on"]].style.hide(axis="index")
+""")
+
+M(r"""
+**Metal Skin is clearly worse on all 44 heroes**, and Disarming Hex, Rusted Barrel and Cursed Relic on 43. Those are the closest thing in the data to items that consistently lower your odds no matter who you play. Healing Rite, Knockdown, Golden Goose Egg, Plated Armor and Counterspell aren't far behind.
+
+On the other side, **Spirit Resilience is clearly better on 35 heroes and clearly worse on none**. Spellbreaker, Enchanter's Emblem and Healbane are clearly better on 25 or more. If you're unsure what to buy, those are safe.
 """)
 
 M(r"""
@@ -452,9 +642,11 @@ M(r"""
 1. **Win rate mostly measures who could afford the item.** Tier 4 items win 55% of the time because players who are ahead buy them. Compared fairly, with win probability added, tier 4's edge disappears, and the item rankings change almost completely.
 2. **Players mostly buy the right things, except cooldown and healing.** Popular items tend to be good ones, but Transcendent, Superior and Compress Cooldown, Extra Regen, Healing Booster and Leech are all popular and all lose value. About 11% of purchases go to items that are clearly worse than the alternatives.
 3. **Timing matters less than it looks, with a few real early-game items.** For most items the early-purchase advantage is the "already ahead" effect. Torment Pulse, the shielding items and Fortitude are real exceptions: worth clearly more in the first 10 to 20 minutes.
-4. **Better players buy differently, not better.** Low ranks buy sustain; high ranks buy counters. Neither choice lines up with WPA, partly because WPA can't see the enemy team.
-5. **Counter-buying rarely shows up in the results, but sometimes it does.** Players counter-buy heavily, and mostly it does nothing measurable. Metal Skin against Haze is the clear exception: still a losing matchup, but about 3 points better than expected.
-6. **The adjusted measure agrees with the patch notes.** The items the developers nerfed lost value, and the ones they left alone didn't. That's the best evidence here that WPA measures what an item is actually worth.
+4. **Better players buy differently, not better.** Low ranks buy sustain; high ranks buy counters. Ascendant players skip most of the cooldown and healing traps, but put the same 11% of purchases into clearly worse items, mostly counters.
+5. **What to buy depends on the hero, starting with the build.** On spirit heroes like Baba, Apollo and Kelvin, weapon items lose 2 to 4 points; on gun heroes like Venator and Drifter, spirit items lose. Every hero has at least one clear must-buy (Torment Pulse on Victor, +3.7) and one popular trap (Swift Striker on Pocket, −3.2).
+6. **A few items are bad on everyone.** Metal Skin is clearly worse on all 44 heroes; Spirit Resilience is clearly better on 35 and worse on none.
+7. **Counter-buying rarely shows up in the results, but sometimes it does.** Players counter-buy heavily, and mostly it does nothing measurable. Metal Skin against Haze is the clear exception: still a losing matchup, but about 3 points better than expected.
+8. **The adjusted measure agrees with the patch notes.** The items the developers nerfed lost value, and the ones they left alone didn't. That's the best evidence here that WPA measures what an item is actually worth.
 """)
 
 M(r"""
@@ -463,7 +655,8 @@ M(r"""
 - **Aggregated data.** Every number is a total over many purchases, so I can't follow players or control for their skill directly. WPA's comparison groups do most of that work, and it comes from the API rather than from me; I tested it rather than rebuilt it.
 - **The enemy team.** WPA compares buyers in the same situation, but "situation" doesn't include who they're fighting. Items bought in response to the enemy (counters, armor) are probably undervalued by it.
 - **One short window.** The main results cover 17 days of one patch. Item values move with every patch, so the specific rankings will go stale; the method won't.
-- **Rank data.** Only about 18% of matches carry rank information, so the rank comparison rests on a smaller, possibly different, slice of matches.
+- **Rank data.** Only about 18% of matches carry rank information, so the rank comparison rests on a smaller, possibly different, slice of matches. Ascendant and up is about 16,000 matches, too few for hero-by-hero results.
+- **Hero results mix item and build.** Within a hero, WPA compares items with other items that hero bought, so for heroes with one clearly better build, single-item numbers mostly reflect the build.
 - **Win-rate lifts aren't independent.** Several purchases in the same match share one result, so the effective sample is smaller than the purchase counts suggest. I only point to differences of a point or more.
 
 The data can be refreshed with `scripts/fetch_analysis.py`; how it was gathered and checked is in `notebooks/01_items_exploration.ipynb`.

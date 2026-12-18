@@ -519,6 +519,15 @@ figcaption { padding: 10px 0 0; font: 400 12px/1.55 var(--mono); color: var(--in
 .chart-subtitle { margin-top: 3px; font-size: 14px; font-weight: 400; color: var(--ink-2); }
 .chart .vega-embed { width: 100%; }
 .chart .vega-embed summary { display: none; }
+/* chart controls (vega bindings): a menu above the chart, in the site's type */
+.chart.vega-embed:has(.vega-bindings) { display: flex; flex-direction: column; }
+.chart .vega-bindings { order: -1; margin: 0 0 14px; }
+.chart .vega-bind { display: flex; align-items: center; gap: 10px; }
+.chart .vega-bind-name { font: 500 11px/1.4 var(--mono); letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-2); }
+.chart .vega-bind select {
+  font: 500 15px/1.2 var(--sans); color: var(--ink); background: var(--panel);
+  border: 2px solid var(--ink); border-radius: 0; padding: 6px 30px 6px 10px; box-shadow: 3px 3px 0 var(--ink); cursor: pointer;
+}
 .out-figure img { display: block; width: 100%; height: auto; }
 
 .out-table .table-scroll { overflow-x: auto; border-top: var(--rule); border-bottom: var(--rule); background: var(--panel); }

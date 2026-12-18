@@ -120,6 +120,15 @@ def main():
         write(f"item_stats_rank_{k}", fetch(f"item_stats_rank_{k}", item_stats, {**p, **q}, r), {"rank": k})
         write(f"hero_stats_rank_{k}", fetch(f"hero_stats_rank_{k}", hero_stats, {**p, **q}, r), {"rank": k})
     write("wpa_by_badge", fetch("wpa_by_badge", wpa, {**p, "half_life_days": 0, "bucket": "avg_badge"}, r))
+    # By the buyer's hero: pick rates and WPA (the API shrinks rare hero x item pairs toward the item's overall value)
+    write("item_stats_by_hero", fetch("item_stats_by_hero", item_stats, {**p, "bucket": "hero"}, r))
+    write("wpa_by_hero", fetch("wpa_by_hero", wpa, {**p, "half_life_days": 0, "bucket": "hero"}, r))
+    # Ascendant and up (average badge 101+); WPA is compared within this bracket only
+    asc = {"min_average_badge": 101}
+    write("item_stats_rank_asc", fetch("item_stats_rank_asc", item_stats, {**p, **asc}, r), {"rank": "asc"})
+    write("hero_stats_rank_asc", fetch("hero_stats_rank_asc", hero_stats, {**p, **asc}, r), {"rank": "asc"})
+    write("wpa_rank_asc", fetch("wpa_rank_asc", wpa, {**p, **asc, "half_life_days": 0}, r))
+    write("item_stats_by_minute_asc", fetch("item_stats_by_minute_asc", item_stats, {**p, **asc, "bucket": "game_time_min"}, r))
     # Q4: who the buyer was playing against
     write("item_stats_by_enemy", fetch("item_stats_by_enemy", item_stats, {**p, "bucket": "enemy_hero"}, r))
     # Cross-check: the API's own net-worth-adjusted win rate per game phase
