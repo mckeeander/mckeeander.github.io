@@ -16,7 +16,6 @@ id,class_name,name,type,shopable,item_slot_type,item_tier,cost,is_active_item,sh
 4204808176,upgrade_melee_rebuttal,Rebuttal,upgrade,True,vitality,1,800,False,0
 1414025773,upgrade_counterspell,Counterspell,upgrade,True,vitality,3,3200,False,0
 3791587546,upgrade_weighted_shots,Weighted Shots,upgrade,True,weapon,3,3200,False,0
-4238249888,upgrade_ancient_shield,Ancient Shield,upgrade,False,vitality,5,9999,False,0
 1342610602,upgrade_close_range,Close Quarters,upgrade,True,weapon,1,800,False,0
 3331811235,upgrade_long_range,Long Range,upgrade,True,weapon,2,1600,False,0
 393974127,upgrade_slowing_bullets,Slowing Bullets,upgrade,True,weapon,2,1600,False,0
@@ -28,7 +27,6 @@ id,class_name,name,type,shopable,item_slot_type,item_tier,cost,is_active_item,sh
 2108215830,upgrade_dps_aura,Heroic Aura,upgrade,True,weapon,3,3200,True,0
 775925321,upgrade_weapon_detention_ammo,upgrade_weapon_detention_ammo,upgrade,False,weapon,4,6400,False,0
 619484391,upgrade_targeted_silence,Silence Wave,upgrade,True,spirit,3,3200,True,0
-3927044172,upgrade_haunting_scream,Haunting Scream,upgrade,False,spirit,5,9999,True,0
 1113837674,upgrade_proc_silence,Silencer,upgrade,True,weapon,4,6400,False,0
 3133167885,upgrade_silencer,Silencer,upgrade,False,weapon,4,6400,True,0
 1503218332,upgrade_proc_disarm,upgrade_proc_disarm,upgrade,False,weapon,2,1600,False,0
@@ -51,7 +49,6 @@ id,class_name,name,type,shopable,item_slot_type,item_tier,cost,is_active_item,sh
 3791295884,upgrade_attack_speed_2,upgrade_attack_speed_2,upgrade,False,weapon,3,3200,False,0
 4190165534,upgrade_drum_magazine,upgrade_drum_magazine,upgrade,False,weapon,3,3200,False,0
 2480592370,upgrade_ricochet,Ricochet,upgrade,True,weapon,4,6400,False,0
-4149380528,upgrade_apex_combat,Apex Combat,upgrade,False,weapon,5,9999,False,0
 3633614685,upgrade_health,Extra Health,upgrade,True,vitality,1,800,False,0
 2858617477,upgrade_health_2,Toughness,upgrade,False,vitality,2,1600,False,0
 1448361452,upgrade_toughness_3,upgrade_toughness_3,upgrade,False,vitality,2,1600,False,0
@@ -78,7 +75,6 @@ id,class_name,name,type,shopable,item_slot_type,item_tier,cost,is_active_item,sh
 3074274290,upgrade_trophy_collector,Trophy Collector,upgrade,True,vitality,2,1600,False,0
 2447176615,upgrade_cardio_calibrator,Enduring Speed,upgrade,True,vitality,2,1600,False,0
 334300056,upgrade_superior_stamina,Stamina Mastery,upgrade,True,vitality,3,3200,False,0
-564937160,upgrade_aerial_supremacy,Aerial Supremacy,upgrade,False,vitality,5,9999,False,0
 668299740,upgrade_rapid_rounds,Rapid Rounds,upgrade,True,weapon,1,800,False,0
 4139877411,upgrade_improved_stamina,Extra Stamina,upgrade,True,vitality,1,800,False,0
 2481177645,upgrade_bullet_armor_reduction_aura,Hunter's Aura,upgrade,True,weapon,3,3200,False,0
@@ -109,12 +105,9 @@ id,class_name,name,type,shopable,item_slot_type,item_tier,cost,is_active_item,sh
 1102081447,upgrade_magic_slow,Mystic Slow,upgrade,True,spirit,2,1600,False,0
 3005970438,upgrade_escalating_exposure,Escalating Exposure,upgrade,True,spirit,4,6400,False,0
 787198704,upgrade_rapid_recharge,Rapid Recharge,upgrade,True,spirit,3,3200,False,0
-424779525,upgrade_omnicharge_pendant,Omnicharge Signet,upgrade,True,spirit,5,9999,False,0
 380806748,upgrade_magic_tempo,Compress Cooldown,upgrade,True,spirit,2,1600,False,0
 3261353684,upgrade_cooldown_reduction,Superior Cooldown,upgrade,True,spirit,3,3200,False,0
 915014646,upgrade_transcendent_cooldown,Transcendent Cooldown,upgrade,True,spirit,4,6400,False,0
-3893702034,upgrade_timeless_emblem,Timeless Emblem,upgrade,False,spirit,5,9999,False,0
-3456645009,upgrade_shadow_step,Shadow Step,upgrade,False,vitality,5,9999,True,0
 3789823638,upgrade_duration_extender,upgrade_duration_extender,upgrade,False,spirit,2,1600,False,0
 3013879715,upgrade_slowing_tech,upgrade_slowing_tech,upgrade,False,spirit,1,800,False,0
 1813726886,upgrade_containment,Slowing Hex,upgrade,True,spirit,2,1600,True,0
@@ -152,7 +145,6 @@ id,class_name,name,type,shopable,item_slot_type,item_tier,cost,is_active_item,sh
 2956256701,upgrade_health_nova,Healing Nova,upgrade,True,vitality,3,3200,True,0
 2059712766,upgrade_restorative_locket,Restorative Locket,upgrade,True,vitality,2,1600,True,0
 1710079648,upgrade_health_stimpak,Healing Rite,upgrade,True,vitality,1,800,True,0
-4121584236,upgrade_shrink_ray,Shrink Ray,upgrade,True,spirit,5,9999,True,0
 1797283378,upgrade_infuser,Infuser,upgrade,True,vitality,4,6400,True,0
 857669956,upgrade_guardian_ward,Guardian Ward,upgrade,True,vitality,2,1600,True,0
 1662311306,upgrade_divine_barrier,Divine Barrier,upgrade,True,vitality,4,6400,True,0
@@ -225,27 +217,12 @@ id,class_name,name,type,shopable,item_slot_type,item_tier,cost,is_active_item,sh
 3346798998,upgrade_infinitemagazine,Endless Magazine,upgrade,False,weapon,4,6400,True,0
 1497973293,upgrade_glass_cannon2,Glass Cannon v2,upgrade,False,weapon,4,6400,False,0
 673001892,upgrade_aprounds,Armor Piercer,upgrade,True,weapon,4,6400,False,0
-3269957497,upgrade_infinite_rounds,Infinite Rounds,upgrade,True,weapon,5,9999,False,0
 3491236900,upgrade_deflecting_armor,Plated Armor,upgrade,True,vitality,4,6400,False,0
 1955841979,upgrade_spellbreaker,Spellbreaker,upgrade,True,vitality,4,6400,False,0
 1250307611,upgrade_juggernaut,Juggernaut,upgrade,True,vitality,4,6400,False,0
 2221211450,upgrade_enchanted_holsters,Spellslinger,upgrade,True,weapon,4,6400,False,0
 98582110,upgrade_weapon_backstabber,Stalker,upgrade,True,weapon,2,1600,False,0
 690458959,upgrade_express_shot,Express Shot,upgrade,True,weapon,3,3200,False,0
-1736094134,upgrade_icarus_wings,Seraphim Wings,upgrade,True,vitality,5,9999,False,0
-2054088113,upgrade_mystical_piano,Mystical Piano,upgrade,True,spirit,5,9999,True,0
-3949773228,upgrade_nullification_aura,Nullification Burst,upgrade,True,vitality,5,9999,True,0
-3729138568,upgrade_celestial_guidance,Celestial Blessing,upgrade,True,vitality,5,9999,True,0
-230297145,upgrade_eternal_gift,Eternal Gift,upgrade,True,vitality,5,9999,False,0
-4050602737,upgrade_patrons_blessing,Mystic Conduit,upgrade,True,spirit,5,9999,False,0
-3568217437,upgrade_eldritch_shot,Haunting Shot,upgrade,True,weapon,5,9999,False,0
-3523480953,upgrade_cloak_of_opportunity,Cloak of Opportunity,upgrade,True,vitality,5,9999,False,0
-64550694,upgrade_runed_gauntlets,Runed Gauntlets,upgrade,True,weapon,5,9999,False,0
-1825399334,upgrade_electric_slippers,Electric Slippers,upgrade,True,vitality,5,9999,False,0
-1132564516,upgrade_prism_blast,Prism Blast,upgrade,True,spirit,5,9999,True,0
-1558545403,upgrade_unstable_concoction,Unstable Concoction,upgrade,True,spirit,5,9999,True,0
-2068250483,upgrade_shivas_bracelet,Frostbite Charm,upgrade,True,spirit,5,9999,False,0
-2319629810,upgrade_shadow_strike,Shadow Strike,upgrade,True,vitality,5,9999,False,0
 3294954488,upgrade_bulletshredimbue,Ballistic Enchantment,upgrade,True,weapon,3,3200,False,0
 1763073141,upgrade_rechargingbullets,Recharging Rush,upgrade,True,weapon,2,1600,False,0
 2462046703,upgrade_goose_egg,Golden Goose Egg,upgrade,True,spirit,1,800,True,0

@@ -46,12 +46,13 @@ def save(name, url, body, fetched_at):
     (RAW / name).write_bytes(body)
     row = {"file": f"raw/{name}", "url": url, "fetched_at": fetched_at,
            "bytes": len(body), "sha256": hashlib.sha256(body).hexdigest()}
-    new = not MANIFEST.exists()
-    with MANIFEST.open("a", newline="") as f:
+    # One row per file: re-fetching on the same day replaces that day's row.
+    rows = list(csv.DictReader(MANIFEST.open())) if MANIFEST.exists() else []
+    rows = [r for r in rows if r["file"] != row["file"]] + [row]
+    with MANIFEST.open("w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(row))
-        if new:
-            w.writeheader()
-        w.writerow(row)
+        w.writeheader()
+        w.writerows(rows)
     return json.loads(body)
 
 
@@ -78,7 +79,8 @@ def main():
 
     url, body = get("/v1/assets/items")
     items = save(f"items_{stamp}.json", url, body, fetched_at)
-    upgrades = [i for i in items if i.get("type") == "upgrade"]
+    # Tier 5 items belong to another game mode (all priced at a 9999 placeholder), so drop them.
+    upgrades = [i for i in items if i.get("type") == "upgrade" and i.get("item_tier") != 5]
     write_csv(OUT / "items.csv", upgrades, ITEM_COLS)
 
     params = {"game_mode": "normal",

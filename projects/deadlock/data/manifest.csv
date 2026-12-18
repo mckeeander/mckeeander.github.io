@@ -1,3 +1,3 @@
 file,url,fetched_at,bytes,sha256
-raw/items_2026-12-18.json,https://api.deadlock-api.com/v1/assets/items,2026-12-18T03:52:47+00:00,6476101,f8b3e5248f548770d2d3adef7a3043534bec9284653b0f9aff45a1317c6ce223
-raw/item_stats_2026-12-18.json,https://api.deadlock-api.com/v1/analytics/item-stats?game_mode=normal&min_unix_timestamp=1794960000&max_unix_timestamp=1797552000,2026-12-18T03:52:47+00:00,42542,a3878f548f3a2ee6ae8071af11c54a6163ceb367f951bc8c403860b9d4e1ff29
+raw/items_2026-12-18.json,https://api.deadlock-api.com/v1/assets/items,2026-12-18T03:57:28+00:00,6476101,f8b3e5248f548770d2d3adef7a3043534bec9284653b0f9aff45a1317c6ce223
+raw/item_stats_2026-12-18.json,https://api.deadlock-api.com/v1/analytics/item-stats?game_mode=normal&min_unix_timestamp=1794960000&max_unix_timestamp=1797552000,2026-12-18T03:57:28+00:00,42542,a3878f548f3a2ee6ae8071af11c54a6163ceb367f951bc8c403860b9d4e1ff29

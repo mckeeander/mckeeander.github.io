@@ -68,6 +68,23 @@
       ]
     },
     {
+      "slug": "deadlock",
+      "notebook": "projects/deadlock/notebooks/01_items_exploration.ipynb",
+      "title": "What Deadlock Players Buy",
+      "keyword": "Deadlock",
+      "summary": "Work in progress: what 30 days of match data says about the items players buy in Deadlock.",
+      "tags": [
+        "Exploratory analysis",
+        "API data"
+      ],
+      "date": "Winter 2026",
+      "title_lines": [
+        "What",
+        "Deadlock",
+        "players buy"
+      ]
+    },
+    {
       "slug": "template-demo",
       "notebook": "notebooks/template-demo.ipynb",
       "title": "Page Template Demo",
