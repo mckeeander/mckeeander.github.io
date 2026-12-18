@@ -69,12 +69,14 @@
     },
     {
       "slug": "deadlock",
-      "notebook": "projects/deadlock/notebooks/01_items_exploration.ipynb",
+      "notebook": "projects/deadlock/notebooks/deadlock_analysis.ipynb",
       "title": "What Deadlock Players Buy",
       "keyword": "Deadlock",
-      "summary": "Work in progress: what 30 days of match data says about the items players buy in Deadlock.",
+      "summary": "Win rate mostly measures who could afford an item. Compared fairly, tier 4 items lose their edge, and the game's popular cooldown and healing items cost their buyers wins.",
       "tags": [
-        "Exploratory analysis",
+        "Causal inference",
+        "Confounding",
+        "Permutation test",
         "API data"
       ],
       "date": "Winter 2026",
@@ -82,6 +84,9 @@
         "What",
         "Deadlock",
         "players buy"
+      ],
+      "raised": [
+        "what-it-adds-up-to"
       ]
     },
     {
